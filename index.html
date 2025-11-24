@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер расходов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Трекер расходов</h1>
+
+        <!-- Форма добавления расхода -->
+        <div class="form-container">
+            <h2>Добавить расход</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="amount">Сумма</label>
+                    <input type="number" id="amount" name="amount" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Категория</label>
+                    <select id="category" name="category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="еда">Еда</option>
+                        <option value="транспорт">Транспорт</option>
+                        <option value="развлечения">Развлечения</option>
+                        <option value="спорт">Спорт</option>
+                        <option value="лекарства">Лекарства</option>
+                        <option value="подарки">Подарки</option>
+                        <option value="другое">Другое</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание</label>
+                    <input type="text" id="description" name="description" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Дата</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Добавить расход</button>
+            </form>
+        </div>
+
+        <!-- Сообщение об успехе/ошибке -->
+        <div id="message" class="message hidden"></div>
+
+        <!-- Список расходов -->
+        <div class="expenses-container">
+            <h2>История расходов</h2>
+            <div id="totalAmount" class="total-amount">Всего: 0 ₽</div>
+
+            <!-- Переключатель группировки -->
+            <div class="grouping-controls">
+                <button id="groupByDate" class="grouping-btn active">По датам</button>
+                <button id="groupByCategory" class="grouping-btn">По категориям</button>
+            </div>
+
+            <div id="expensesList" class="expenses-list">
+                <p class="loading">Загрузка...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
